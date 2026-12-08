@@ -1,0 +1,44 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "TheOutliers: GDP growth, unemployment and inflation in five advanced economies, 2000-2025",
+  "description": "Country-year table integrating three World Bank World Development Indicators series (GDP growth, unemployment, consumer price inflation) for the United States, Canada, the United Kingdom, Germany and Japan, 2000-2025, produced by a documented acquisition, quality assessment, cleaning and integration workflow.",
+  "url": "https://github.com/ssri05/TheOutliers-IS477",
+  "identifier": "https://github.com/ssri05/TheOutliers-IS477",
+  "version": "1.0.0",
+  "datePublished": "2026-12-07",
+  "keywords": ["GDP growth", "unemployment", "inflation", "Okun's law", "World Development Indicators", "data curation", "reproducibility"],
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true,
+  "inLanguage": "en",
+  "temporalCoverage": "2000/2025",
+  "spatialCoverage": [
+    {"@type": "Country", "name": "United States", "identifier": "USA"},
+    {"@type": "Country", "name": "Canada", "identifier": "CAN"},
+    {"@type": "Country", "name": "United Kingdom", "identifier": "GBR"},
+    {"@type": "Country", "name": "Germany", "identifier": "DEU"},
+    {"@type": "Country", "name": "Japan", "identifier": "JPN"}
+  ],
+  "measurementTechnique": "Annual indicator values from the World Bank WDI (GDP growth: NY.GDP.MKTP.KD.ZG; unemployment, modeled ILO estimate: SL.UEM.TOTL.ZS; consumer price inflation: FP.CPI.TOTL.ZG), joined on ISO 3166-1 alpha-3 country code and year.",
+  "variableMeasured": [
+    {"@type": "PropertyValue", "name": "GDP_Growth", "description": "GDP growth, annual %", "unitText": "percent", "propertyID": "NY.GDP.MKTP.KD.ZG"},
+    {"@type": "PropertyValue", "name": "Unemployment", "description": "Unemployment, total, % of total labor force (modeled ILO estimate)", "unitText": "percent", "propertyID": "SL.UEM.TOTL.ZS"},
+    {"@type": "PropertyValue", "name": "Inflation", "description": "Inflation, consumer prices, annual %", "unitText": "percent", "propertyID": "FP.CPI.TOTL.ZG"}
+  ],
+  "creator": [
+    {"@type": "Organization", "name": "TheOutliers (IS 477, University of Illinois Urbana-Champaign)"},
+    {"@type": "Person", "name": "Yuxing Yang", "identifier": "https://orcid.org/0009-0000-5324-3581"}
+  ],
+  "isBasedOn": [
+    {"@type": "Dataset", "name": "World Development Indicators", "url": "https://datatopics.worldbank.org/world-development-indicators/",
+     "creator": {"@type": "Organization", "name": "The World Bank"}, "license": "https://creativecommons.org/licenses/by/4.0/",
+     "dateModified": "2026-11-11"}
+  ],
+  "distribution": [
+    {"@type": "DataDownload", "name": "Integrated country-year table", "encodingFormat": "text/csv", "contentUrl": "data/cleaned_data.csv"},
+    {"@type": "DataDownload", "name": "Raw GDP growth export", "encodingFormat": "text/csv", "contentUrl": "data/gdp.csv"},
+    {"@type": "DataDownload", "name": "Raw unemployment export", "encodingFormat": "text/csv", "contentUrl": "data/unemployment.csv"},
+    {"@type": "DataDownload", "name": "Raw inflation export", "encodingFormat": "text/csv", "contentUrl": "data/inflation.csv"}
+  ],
+  "citation": "World Bank. World Development Indicators. Washington, DC: The World Bank, 2026. https://datatopics.worldbank.org/world-development-indicators/"
+}
