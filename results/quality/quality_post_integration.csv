@@ -1,0 +1,17 @@
+dimension,dataset,check,result,expectation,status,note
+accuracy,integrated,"fidelity: integrated values equal the raw source values (all cells, all 3 sources)",0 mismatches of 390 cells,0,PASS,
+accuracy,integrated,"semantic: GDP_Growth inside plausible range [-30, 30] %","min -10.05, max 8.54","within [-30, 30]",PASS,
+accuracy,integrated,"semantic: Unemployment inside plausible range [0, 30] %","min 2.35, max 11.19","within [0, 30]",PASS,
+accuracy,integrated,"semantic: Inflation inside plausible range [-5, 50] %","min -1.35, max 8.00","within [-5, 50]",PASS,
+accuracy,integrated,external: all five economies contract in 2009 and 2020,"2009: yes, 2020: yes",yes,PASS,
+accuracy,integrated,"cross-source: corr(GDP growth, change in unemployment) < 0 in each country (Okun's law)","CAN -0.93, DEU -0.61, GBR -0.52, JPN -0.69, USA -0.88",negative for all five,PASS,Sign pattern supports that GDP and unemployment rows were aligned to the right country-year.
+completeness,integrated,country-year rows present,130 of 130,130,PASS,
+completeness,integrated,missing indicator values,"1 of 390: GDP_Growth 0, Unemployment 0, Inflation 1",0,WARN,Missing: USA 2025 (Inflation). Not imputed; analysis scripts drop it pairwise.
+completeness,integrated,join match rate (keys present in all three sources),130 of 130,all keys match,PASS,
+timeliness,integrated,source vintage of the three inputs,2026-11-11,one shared date,PASS,
+timeliness,integrated,"latest year with all three indicators, per country","CAN 2025, DEU 2025, GBR 2025, JPN 2025, USA 2024",2025 for all,WARN,Complete-case coverage of the integrated table ends earlier for: USA (2024)
+timeliness,integrated,temporal coverage of integrated table,2000-2025,2000-2025,PASS,
+consistency,integrated,"duplicate (Country_Code, Year) keys",0,0,PASS,
+consistency,integrated,each Country_Code maps to exactly one Country name,yes,yes,PASS,
+consistency,integrated,every country has every year 2000-2025 exactly once,yes,yes,PASS,
+consistency,integrated,"dtypes: Year integer, indicators float",yes,yes,PASS,

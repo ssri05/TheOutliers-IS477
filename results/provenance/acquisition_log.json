@@ -1,0 +1,44 @@
+[
+  {
+    "dataset": "gdp",
+    "file": "data/gdp.csv",
+    "indicator_code": "NY.GDP.MKTP.KD.ZG",
+    "indicator_name": "GDP growth (annual %)",
+    "sha256": "ad94dfc94b9ae536e95756b7b4ac4690e7f2c26e95485cb8ddab7542c35632d8",
+    "expected_sha256": "ad94dfc94b9ae536e95756b7b4ac4690e7f2c26e95485cb8ddab7542c35632d8",
+    "status": "OK",
+    "bytes": 303340,
+    "source": "World Development Indicators",
+    "source_last_updated": "2026-11-11",
+    "rows": 266,
+    "license": "CC BY 4.0 (World Bank Open Data)"
+  },
+  {
+    "dataset": "unemployment",
+    "file": "data/unemployment.csv",
+    "indicator_code": "SL.UEM.TOTL.ZS",
+    "indicator_name": "Unemployment, total (% of total labor force) (modeled ILO estimate)",
+    "sha256": "72b0d7e18cdc144a336db696631079e825ad0fd648ad9274689a50c89b092d7b",
+    "expected_sha256": "72b0d7e18cdc144a336db696631079e825ad0fd648ad9274689a50c89b092d7b",
+    "status": "OK",
+    "bytes": 141894,
+    "source": "World Development Indicators",
+    "source_last_updated": "2026-11-11",
+    "rows": 266,
+    "license": "CC BY 4.0 (World Bank Open Data)"
+  },
+  {
+    "dataset": "inflation",
+    "file": "data/inflation.csv",
+    "indicator_code": "FP.CPI.TOTL.ZG",
+    "indicator_name": "Inflation, consumer prices (annual %)",
+    "sha256": "1afbe8fdd62aa9fa1c9677fb87c5fd35b74d1b9d0e9d48495dce1b3a20af751f",
+    "expected_sha256": "1afbe8fdd62aa9fa1c9677fb87c5fd35b74d1b9d0e9d48495dce1b3a20af751f",
+    "status": "OK",
+    "bytes": 259701,
+    "source": "World Development Indicators",
+    "source_last_updated": "2026-11-11",
+    "rows": 266,
+    "license": "CC BY 4.0 (World Bank Open Data)"
+  }
+]

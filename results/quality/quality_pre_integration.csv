@@ -1,0 +1,50 @@
+dimension,dataset,check,result,expectation,status,note
+accuracy,gdp,syntactic: year values parse as numbers,0 unparsable,0,PASS,
+accuracy,gdp,semantic: indicator code and name match the documented indicator,NY.GDP.MKTP.KD.ZG / match,match,PASS,
+accuracy,gdp,semantic: country code and name pairs agree with ISO 3166-1,all 5 pairs agree,agree,PASS,
+accuracy,gdp,"semantic: values inside plausible range [-30, 30] %","min -10.05, max 8.54","within [-30, 30]",PASS,
+accuracy,gdp,statistical: |z| > 3 within a country's own series,3 values,few or none; inspect if > 0,INFO,"Kept: extreme years are real events, not errors (see README)."
+accuracy,gdp,external: all five economies contract in documented recession years 2009 and 2020,"2009: yes, 2020: yes",yes,PASS,
+completeness,gdp,selected countries present in file,5 of 5,5 of 5,PASS,
+completeness,gdp,year columns 2000-2025 present,26 of 26,26 of 26,PASS,
+completeness,gdp,observed country-year cells (2000-2025),130 of 130 (100.0%),all observed,PASS,
+completeness,gdp,"context: missing share across ALL 266 economies, 2000-2025",4.5%,n/a,INFO,Selected economies are far more complete than the file as a whole.
+timeliness,gdp,source vintage (Last Updated Date in file header),2026-11-11,recent,INFO,
+timeliness,gdp,"latest year with a value, per country","USA 2025, CAN 2025, GBR 2025, DEU 2025, JPN 2025",2025 for all,PASS,
+timeliness,gdp,update frequency,"annual series, revised by the World Bank periodically",documented,INFO,Latest year is typically provisional and may be revised.
+consistency,gdp,duplicate country codes among selected economies,0,0,PASS,
+consistency,gdp,unit: indicator reported in percent,percent,percent,PASS,
+accuracy,unemployment,syntactic: year values parse as numbers,0 unparsable,0,PASS,
+accuracy,unemployment,semantic: indicator code and name match the documented indicator,SL.UEM.TOTL.ZS / match,match,PASS,
+accuracy,unemployment,semantic: country code and name pairs agree with ISO 3166-1,all 5 pairs agree,agree,PASS,
+accuracy,unemployment,"semantic: values inside plausible range [0, 30] %","min 2.35, max 11.19","within [0, 30]",PASS,
+accuracy,unemployment,statistical: |z| > 3 within a country's own series,0 values,few or none; inspect if > 0,PASS,
+completeness,unemployment,selected countries present in file,5 of 5,5 of 5,PASS,
+completeness,unemployment,year columns 2000-2025 present,26 of 26,26 of 26,PASS,
+completeness,unemployment,observed country-year cells (2000-2025),130 of 130 (100.0%),all observed,PASS,
+completeness,unemployment,"context: missing share across ALL 266 economies, 2000-2025",11.9%,n/a,INFO,Selected economies are far more complete than the file as a whole.
+timeliness,unemployment,source vintage (Last Updated Date in file header),2026-11-11,recent,INFO,
+timeliness,unemployment,"latest year with a value, per country","USA 2025, CAN 2025, GBR 2025, DEU 2025, JPN 2025",2025 for all,PASS,
+timeliness,unemployment,update frequency,"annual series, revised by the World Bank periodically",documented,INFO,Latest year is typically provisional and may be revised.
+consistency,unemployment,duplicate country codes among selected economies,0,0,PASS,
+consistency,unemployment,unit: indicator reported in percent,percent,percent,PASS,
+accuracy,inflation,syntactic: year values parse as numbers,0 unparsable,0,PASS,
+accuracy,inflation,semantic: indicator code and name match the documented indicator,FP.CPI.TOTL.ZG / match,match,PASS,
+accuracy,inflation,semantic: country code and name pairs agree with ISO 3166-1,all 5 pairs agree,agree,PASS,
+accuracy,inflation,"semantic: values inside plausible range [-5, 50] %","min -1.35, max 8.00","within [-5, 50]",PASS,
+accuracy,inflation,statistical: |z| > 3 within a country's own series,4 values,few or none; inspect if > 0,INFO,"Kept: extreme years are real events, not errors (see README)."
+completeness,inflation,selected countries present in file,5 of 5,5 of 5,PASS,
+completeness,inflation,year columns 2000-2025 present,26 of 26,26 of 26,PASS,
+completeness,inflation,observed country-year cells (2000-2025),129 of 130 (99.2%),all observed,WARN,Missing: USA 2025
+completeness,inflation,"context: missing share across ALL 266 economies, 2000-2025",14.1%,n/a,INFO,Selected economies are far more complete than the file as a whole.
+timeliness,inflation,source vintage (Last Updated Date in file header),2026-11-11,recent,INFO,
+timeliness,inflation,"latest year with a value, per country","USA 2024, CAN 2025, GBR 2025, DEU 2025, JPN 2025",2025 for all,WARN,Lagging: USA ends 2024
+timeliness,inflation,update frequency,"annual series, revised by the World Bank periodically",documented,INFO,Latest year is typically provisional and may be revised.
+consistency,inflation,duplicate country codes among selected economies,0,0,PASS,
+consistency,inflation,unit: indicator reported in percent,percent,percent,PASS,
+consistency,all,same country codes in all three files,identical,identical,PASS,Linkage key part 1: Country Code
+consistency,all,same country names for each code in all three files,identical,identical,PASS,
+consistency,all,same year columns (1960-2025) in all three files,identical,identical,PASS,Linkage key part 2: Year
+consistency,all,all three files share one source vintage,2026-11-11,one date,PASS,
+consistency,all,all three files come from the same source database,World Development Indicators,one source,PASS,
+consistency,all,"integration feasible: shared identifiers (Country Code, Year) with matching domains",yes,yes,PASS,"Full outer join on (Country Code, Year) is one-to-one by construction."
