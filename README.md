@@ -1,0 +1,107 @@
+# Title
+
+Final Project Submission
+
+## Contributors
+- Sri - Raw Data and Licensing: Download the three indicator datasets, document sources and licensing conditions, and profile data structure and overall coverage
+- Belle - Data Cleaning: Assess data quality, standardize fields and data types, reshape the datasets, and document decisions about missing values and duplicate records
+- Lucia - Statistical Analysis: Document the datasets, contribute to integration and validation, calculate descriptive statistics, and analyze relationships among the indicators
+- Yuxing - Modeling and Visualization: Develop the project overview and research questions, create trend and comparison visualizations, and conduct exploratory modeling where supported by the available data
+- All Members - Review assessment results, document their contributions, and contribute to the final report and conclusion
+
+## Summary
+
+## Data profile
+
+## Data quality
+
+## Data cleaning
+
+## Findings
+
+![Indicator trends](figures/fig1_trends.png)
+
+## Future work
+
+## Challenges
+
+**Notebooks versus a workflow.** Our first cleaning and analysis lived in notebooks, which the course does not accept as the end-to-end workflow. We split them into single-purpose scripts and checked that the scripts reproduce the notebook's integrated dataset exactly, so earlier findings remained valid. The scripts share constants (countries, years, file locations) in one module to keep them consistent.
+
+**Changing the study window.** The plan covered 2023-2026, then 2000-2026, and finally 2000-2025, because 2026 values are not published yet. We recorded the change in the [status report](StatusReport.md) and fixed the window in [scripts/common.py](scripts/common.py) so every stage uses the same one.
+
+**A missing observation.** U.S. inflation for 2025 is blank. We retained the U.S. 2025 row, because its other two indicators exist, and handled the gap explicitly: the quality scripts report it as a warning, and the analysis uses the same 25 years for both the U.S. and peer inflation averages. Imputing a value would invent data for the year of greatest interest.
+
+**Odd file format.** The WDI exports begin with four metadata lines, carry a byte-order mark and end every line with a trailing comma, which creates an unnamed empty column. The reading code skips the header, tolerates the BOM and drops the empty column, and the source vintage is parsed from the header so it can be checked across files.
+
+**Showing integrity without a download source.** The World Bank files change when it revises data, so a hash of a fresh download will eventually differ from ours. We commit the exact files and their SHA-256 hashes and verify them at the start of every run; the optional download mode reports a mismatch as a source revision rather than as corruption.
+
+**Coordinating four people on one pipeline.** Roles were split by stage (acquisition, cleaning, analysis, modeling), which worked well while each stage lived in its own notebook section but left no single path from raw data to results. Turning that into a workflow meant agreeing on file names and column names between stages: for example, the raw files use `Country Code` while the integrated table uses `Country_Code`, and the analysis scripts depend on that exact spelling. Centralizing shared names in [scripts/common.py](scripts/common.py) and testing the workflow from a clean copy of the repository were the practical remedies.
+
+**Deciding what "accurate" means for aggregate indicators.** There is no ground truth against which to compare a published GDP growth rate. We settled on three kinds of evidence instead: plausibility ranges, agreement with known events (recessions in 2009 and 2020) and agreement across sources (the sign of the growth-unemployment relationship). These cannot prove that every value is correct, and we state them as evidence, not as proof.
+
+**Interpreting a short, serially correlated panel.** With five countries, results are easy to over-read. We report the number of observations next to each statistic, repeat the key results without 2020-2021, and state plainly that the findings are associations.
+
+## Reproducing
+
+All paths are relative to the repository root, and all input data are included.
+
+1. Clone the repository and enter it.
+   ```bash
+   git clone https://github.com/ssri05/TheOutliers-IS477.git
+   cd TheOutliers-IS477
+   git checkout final-project        # the final-project release tag
+   ```
+2. Create an environment and install dependencies.
+   ```bash
+   python -m venv .venv
+   source .venv/bin/activate         # Windows: .venv\Scripts\activate
+   pip install -r requirements.txt
+   ```
+3. Run the workflow from acquisition through analysis and figures (about 10 seconds).
+   ```bash
+   snakemake --cores 1
+   ```
+   If Snakemake is unavailable, `bash run_all.sh` runs the same seven scripts in the same order.
+4. Check the results. The workflow regenerates `results/`, `figures/`, `data/interim/` and `data/cleaned_data.csv`. Compare `data/cleaned_data.csv` with the committed copy (they are byte-identical) and read `results/provenance/acquisition_log.json`, which should show `"status": "OK"` for all three raw files.
+
+At the start of each run, the SHA-256 check compares raw file hashes with the committed hashes in `data/checksums.sha256`.
+
+Workflow stages, inputs and outputs (see the [Snakefile](Snakefile)):
+
+| Stage | Script | Reads | Writes |
+|---|---|---|---|
+| 1. Acquire and verify | [acquire_data.py](scripts/acquire_data.py) | `data/*.csv`, `data/checksums.sha256` | `results/provenance/acquisition_log.json` |
+| 2. Quality before integration | [assess_quality_raw.py](scripts/assess_quality_raw.py) | raw files | `results/quality/quality_pre_integration.csv` |
+| 3. Clean | [clean_data.py](scripts/clean_data.py) | raw files | `data/interim/*_long.csv`, `results/quality/cleaning_log.csv` |
+| 4. Integrate | [integrate_data.py](scripts/integrate_data.py) | `data/interim/*_long.csv` | `data/cleaned_data.csv`, `results/provenance/integration_log.json` |
+| 5. Quality after integration | [assess_quality_integrated.py](scripts/assess_quality_integrated.py) | `data/cleaned_data.csv`, raw files | `results/quality/quality_post_integration.csv` |
+| 6. Analyze | [analyze_indicators.py](scripts/analyze_indicators.py) | `data/cleaned_data.csv` | `results/*.csv` |
+| 7. Figures | [make_figures.py](scripts/make_figures.py) | `data/cleaned_data.csv` | `figures/*.png` |
+
+Optional: `python scripts/acquire_data.py --download` re-downloads each indicator from the World Bank API into `data/downloaded/` (not committed) and reports whether it still matches the committed hash; a difference means the World Bank has revised the series. We could not test this option in our build environment, which had no access to the World Bank API; every other command above was run end to end on a fresh copy of the repository. Figures are regenerated on the same data and match the committed ones in content, but may differ at the pixel level across Matplotlib versions and fonts.
+
+Documentation: [data dictionary](docs/data_dictionary.md), [integration notes](docs/integration.md), [machine-readable metadata](docs/schemaorg_metadata.json) (Schema.org Dataset, JSON-LD), [data license](DATA_LICENSE.md).
+
+## References
+
+**Data**
+
+- World Bank. (2026). *GDP growth (annual %)* [Indicator NY.GDP.MKTP.KD.ZG], World Development Indicators. Washington, DC: The World Bank. Retrieved with source vintage 2026-11-11 from https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG. Licensed under CC BY 4.0.
+- International Labour Organization, ILO modeled estimates, distributed through World Bank. (2026). *Unemployment, total (% of total labor force) (modeled ILO estimate)* [Indicator SL.UEM.TOTL.ZS], World Development Indicators. Retrieved with source vintage 2026-11-11 from https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS. Licensed under CC BY 4.0.
+- International Monetary Fund, International Financial Statistics, distributed through World Bank. (2026). *Inflation, consumer prices (annual %)* [Indicator FP.CPI.TOTL.ZG], World Development Indicators. Retrieved with source vintage 2026-11-11 from https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG. Licensed under CC BY 4.0.
+- World Bank. *Terms of Use for Datasets.* https://www.worldbank.org/en/about/legal/terms-of-use-for-datasets
+
+**Software**
+
+- McKinney, W. (2010). Data structures for statistical computing in Python. *Proceedings of the 9th Python in Science Conference*, 56-61. (pandas)
+- Harris, C. R., et al. (2020). Array programming with NumPy. *Nature, 585*, 357-362.
+- Virtanen, P., et al. (2020). SciPy 1.0: Fundamental algorithms for scientific computing in Python. *Nature Methods, 17*, 261-272.
+- Hunter, J. D. (2007). Matplotlib: A 2D graphics environment. *Computing in Science & Engineering, 9*(3), 90-95.
+- Mölder, F., et al. (2021). Sustainable data analysis with Snakemake. *F1000Research, 10*, 33.
+- Reitz, K., et al. *Requests: HTTP for Humans.* https://requests.readthedocs.io (used only by the optional `--download` mode)
+
+**Background**
+
+- Okun, A. M. (1962). Potential GNP: Its measurement and significance. *Proceedings of the Business and Economic Statistics Section of the American Statistical Association*, 98-104.
+- Plale, B., & Kouper, I. (2017). The centrality of data: Data lifecycle and data pipelines. (Course reading on the USGS Science Data Lifecycle, IS 477.)
+- U.S. Geological Survey. *Data Management: Science Data Lifecycle Model.* https://www.usgs.gov/data-management/data-lifecycle
