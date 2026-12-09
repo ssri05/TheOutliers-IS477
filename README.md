@@ -28,6 +28,20 @@ The cross-country comparisons show that the United States had higher average GDP
 ## Data quality
 
 ## Data cleaning
+**Parsing and filtering the raw files**
+We cleaned the three World Development Indicators CSV files before integration. Each file began with four metadata lines before the table header and had a trailing comma that created an empty column. The shared CSV reader handled the byte-order mark, skipped the four metadata lines, and removed the empty column so that the country, indicator, and year fields could be read correctly.
+The raw files included individual economies and regional aggregates. We filtered each file to the five countries in our study using their World Bank country codes (USA, CAN, GBR, DEU, and JPN). We kept the country and indicator identifiers and the annual columns from 2000 through 2025. Applying the same filters to each dataset gave all three indicators the same geographic scope and study period.
+
+**Standardizing fields and checking for duplicates**
+We standardized Country Code by converting the values to text, trimming surrounding spaces, and converting the codes to uppercase. This gave the three datasets a consistent identifier for matching records. We also converted the annual indicator values to numeric types using pd.to_numeric(). The cleaning script records any additional missing values introduced by this conversion, making it possible to distinguish values that could not be parsed from blanks already present in the source.
+Before reshaping, we checked for duplicate country codes within each filtered file. Each row at that stage represented one country for one indicator, so a duplicate country row could create more than one record for the same country and year after reshaping. The check found zero duplicate country codes in all three files.
+
+**Reshaping and preparing for integration**
+The original files stored each year in a separate column. We used df.melt() to convert those columns into rows, with one row per country and year for each indicator. We converted Year to an integer and sorted the rows by country code and year. Each reshaped table contained 130 rows, covering five countries and 26 years. The integration script then performed one-to-one outer joins using Country Code and Year. The integrated dataset contained 130 unique country-year records.
+
+**Handling missing values**
+The only missing indicator value in the cleaned study data was U.S. consumer price inflation for 2025. We preserved it as NaN because the source file did not provide a value. We retained the country-year record so that the available U.S. GDP growth and unemployment values for 2025 could still be used. For the inflation comparison, we calculated both the U.S. and peer averages using the same 25 years, from 2000 through 2024. The cleaning script documents the missing observation, duplicate counts, and row counts for each step in results/quality/cleaning_log.csv.
+
 
 ## Findings
 
