@@ -10,6 +10,18 @@ Final Project Submission
 - All Members - Review assessment results, document their contributions, and contribute to the final report and conclusion
 
 ## Summary
+This project examines how GDP growth, unemployment, and consumer price inflation changed in the United States, Canada, the United Kingdom, Germany, and Japan from 2000 to 2025. We focused on how the United States compared with the other four countries and whether those differences changed during major economic events. The three indicators capture different aspects of economic conditions. GDP growth measures changes in output, unemployment describes labor market conditions, and consumer price inflation tracks changes in the prices households face. Examining these measures together gives a fuller picture of how the five countries experienced periods such as the global financial crisis and the COVID-19 pandemic.
+
+Our main research question was how the United States compared with its four peers across the three indicators over time. We also examined whether GDP growth and inflation were associated with unemployment across the five countries. For each year with comparable data, we calculated the average for Canada, the United Kingdom, Germany, and Japan and compared it with the U.S. value. We examined these gaps across the full study period and within selected periods. This approach helped us identify differences that were easy to miss when looking only at the overall averages.
+
+We used three annual datasets from the World Bank’s World Development Indicators, with one dataset for each indicator. We joined them using country code and year to create 130 records covering five countries and 26 years. The U.S. inflation value for 2025 was missing from the source data, so the U.S. and peer inflation averages were calculated over the same 25 years. The 2025 U.S. GDP growth and unemployment values were included in their respective comparisons.
+
+U.S. GDP growth averaged 0.81 percentage points above the peer average. U.S. inflation was also higher on average across the years with comparable data. The overall unemployment gap was small, but its direction changed across periods. U.S. unemployment was lower than the peer average from 2000 to 2007 and higher during the 2008–2010 financial crisis period. This reversal illustrates how a small difference over the full study period can conceal larger differences during particular years.
+
+Across the five countries, GDP growth had almost no linear correlation with the unemployment rate itself. It had a clearer negative correlation with the year-to-year change in unemployment (Pearson’s r = −0.60). In this dataset, higher GDP growth was associated with smaller increases or larger decreases in the unemployment rate from one year to the next. The relationship between consumer price inflation and the unemployment rate was weak. These findings describe associations within the selected countries and years.
+
+The cross-country comparisons show that the United States had higher average GDP growth than its peers, while its relative labor market performance varied across periods. Integrating the three datasets made it possible to compare the indicators for the same countries and years and to distinguish differences in unemployment levels from differences in how unemployment changed over time. The repository documents the source data, cleaning decisions, and analysis steps so that readers can reproduce the comparisons and trace individual results back to the underlying observations.
+
 
 ## Data profile
 
