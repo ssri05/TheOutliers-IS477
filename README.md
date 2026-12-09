@@ -24,8 +24,12 @@ The cross-country comparisons show that the United States had higher average GDP
 
 
 ## Data profile
+For this project, we used three datasets from the World Bank's World Development indicators (WDI) database to compare economic conditions across five countries: The USA, Canada, the UK, Germany and Japan. The three indicators we focused on are GDP growth, unemployment, and consumer price inflation. Looking at these indicators together, we wanted to better understand how economic conditions have changed across these countries and how the indicators relate to one another between 2023 and 2025. 
+
+All three datasets are available as CSV files through the WDI databas. The original files contain data for over 250 countries and economies with yearly observations from 1960 to 2025. Each dataset has columns for Country name, Country Code, Indicator Name, Indicator Code, and Individual Years. For our analysis, we reshaped the datasets so that each row represents one country in one year. This will allow us to combine all three datasets using country code and year.
 
 ## Data quality
+
 
 ## Data cleaning
 **Parsing and filtering the raw files**
