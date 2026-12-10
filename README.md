@@ -71,7 +71,9 @@ Location: data Folder - inflation.csv
 Source: https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG
 
 ## Data quality
+We assessed the quality of our three datasets using four dimensions: accuracy, completeness, timeliness, and consistency. For **accuracy**, we used data from the World Bank's WDI, which collects info from other orgs. This provides a reliable source for our economic comparisons. However, some values are estimates, and countries may use slightly different methods to collect and report economic information. For **completeness**, we checked for missing observations across the five selected countries and our study period of 2000-2026. We will preserve missing values rather than replace them with zero or estimated figures so they do not distort our results.
 
+For **timeliness**, the datasets contain historical economic information through the latest available reporting years. Although our research question covers 2000-2026, we will only use years for which data are available. It is also important to recognize that the World Bank may revise historical values as new information becomes available. For **consistency**, all three datasets share a similar original structure, including country names, country codes, indicator names, and annual values. We standardized the codes and years and combined them. We also checked for duplicate records, unmatched observations, and missing values to help ensure that the final dataset could be used for comparisons across all three indicators. These steps help maintain the reliability of our analysis while accounting for limitations in the original data.
 
 ## Data cleaning
 **Parsing and filtering the raw files**
