@@ -24,9 +24,33 @@ The cross-country comparisons show that the United States had higher average GDP
 
 
 ## Data profile
-For this project, we used three datasets from the World Bank's World Development indicators (WDI) database to compare economic conditions across five countries: The USA, Canada, the UK, Germany and Japan. The three indicators we focused on are GDP growth, unemployment, and consumer price inflation. Looking at these indicators together, we wanted to better understand how economic conditions have changed across these countries and how the indicators relate to one another between 2023 and 2025. 
+For this project, we used three datasets from the World Bank's World Development indicators (WDI) database to compare economic conditions across five countries: The USA, Canada, the UK, Germany and Japan. The three indicators we focused on are GDP growth, unemployment, and consumer price inflation. Looking at these indicators together, we wanted to better understand how economic conditions have changed across these countries and how the indicators relate to one another between 2000 and 2025. 
 
 All three datasets are available as CSV files through the WDI databas. The original files contain data for over 250 countries and economies with yearly observations from 1960 to 2025. Each dataset has columns for Country name, Country Code, Indicator Name, Indicator Code, and Individual Years. For our analysis, we reshaped the datasets so that each row represents one country in one year. This will allow us to combine all three datasets using country code and year.
+
+1. GDP Growth
+Source: World Bank (WDI). Original data came from national statistical organizations, central banks, OECD National Accounts, and World Bank estimates.
+Structure: The CSV file contains 266 country records, with columns for country name, country code, indicator name, indicator code, and annual GDP growth values. The indicator measures the annual percentage change in GDP. We use data for the U.S., Canada, the UK, Germany, and Japan from 2000 to 2025 (2026 has not been fully updated yet).
+Relevance: GDP growth allows us to compare economic performance across the five countries and see how the U.S. compares with the other four. It also helps us examine relationships between economic growth, unemployment, and inflation.
+Ethical Consideration: The data is publicly available under the CC BY 4.0 license, which requires proper attribution. Since they contain aggregated national stats instead of personal info, there are no major privacy concerns.
+Location:
+Source: https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG 
+
+2. Unemployment
+Source: World Bank (WDI). Original data came from International Labor Organization's Modeled Estimates database.
+Structure: The CSV file contains 266 country records, with country identifiers and annual unemployment values. The indicator measures the percentage of the labor force that is unemployed, available for work, and actively seeking employment. We used data for the five selected countries from 2000 through the available years in 2026.
+Relevance: Unemployment allows us to compare labor market conditions across the five countries, particularly how the U.S. performs relative to the others. We examined how unemployment relates to GDP growth and inflation.
+Ethical Consideration: The data is publicly available under the CC BY 4.0 license, and doesn't contain any identifiable info. Since the figures are modeled estimates, they might differ from directly reported national unemployment statistics.
+Location:
+Source: https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS
+
+3. Inflation
+Source: World Bank (WDI). Original data came from the International Monetary Fund (IMF) International Financial statistics database.
+Structure: The CSV file contains 266 country records, with country identifiers and annual inflation values. The indicator measures the annual percentage change in consumer prices based on the Consumer Price Index (CPI). We used data for the five slected countries from 2000 to 2025 (2026 not fully updated yet).
+Relevance: Inflation allows us to compare changes in consumer prices across the five countries and examine how U.S. inflation differs from the other four. We also looked at how inflation relates to GDP growth and unemployment.
+Ethical Consideration: The data is publicly available under the CC BY 4.0 license and contains no personally identifiable info. However, differences in how countries calculate their consumer price indexes might affect the outcomes.
+Location:
+Source: https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG
 
 ## Data quality
 
