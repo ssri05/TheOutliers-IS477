@@ -1,4 +1,4 @@
-# Title
+# Comparing Economic Trends across Five Major Economies (2000-2026)
 
 Final Project Submission
 
@@ -28,7 +28,7 @@ For this project, we used three datasets from the World Bank's World Development
 
 All three datasets are available as CSV files through the WDI databas. The original files contain data for over 250 countries and economies with yearly observations from 1960 to 2025. Each dataset has columns for Country name, Country Code, Indicator Name, Indicator Code, and Individual Years. For our analysis, we reshaped the datasets so that each row represents one country in one year. This will allow us to combine all three datasets using country code and year.
 
-1. GDP Growth
+1. **GDP Growth**
 
 Source: World Bank (WDI). Original data came from national statistical organizations, central banks, OECD National Accounts, and World Bank estimates.
 
@@ -42,7 +42,7 @@ Location: data Folder - gdp.csv
 
 Source: https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG 
 
-2. Unemployment
+2. **Unemployment**
 
 Source: World Bank (WDI). Original data came from International Labor Organization's Modeled Estimates database.
 
@@ -56,7 +56,7 @@ Location: data Folder - unemployment.csv
 
 Source: https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS
 
-3. Inflation
+3. **Inflation**
 
 Source: World Bank (WDI). Original data came from the International Monetary Fund (IMF) International Financial statistics database.
 
