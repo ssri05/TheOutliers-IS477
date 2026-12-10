@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-# Fallback orchestrator if Snakemake is unavailable: runs the same stage scripts in the same order.
-# Usage (from anywhere):  bash run_all.sh
-set -euo pipefail
+# Same steps as the Snakefile, for machines without Snakemake: bash run_all.sh
+set -e
 cd "$(dirname "$0")"
-for s in acquire_data assess_quality_raw clean_data integrate_data assess_quality_integrated analyze_indicators make_figures; do
-  echo "=== scripts/$s.py ==="
-  python scripts/$s.py
-done
-echo "workflow finished: see results/ and figures/"
+python scripts/acquire_data.py
+python scripts/assess_quality_raw.py
+python scripts/clean_data.py
+python scripts/integrate_data.py
+python scripts/assess_quality_integrated.py
+python scripts/analyze_indicators.py
+python scripts/make_figures.py

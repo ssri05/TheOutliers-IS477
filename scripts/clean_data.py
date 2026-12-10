@@ -1,85 +1,40 @@
-"""Stage 3: cleaning. Each operation answers an issue found by assess_quality_raw.py.
+"""Clean each raw file and reshape it to one row per country and year.
 
-Reads : data/gdp.csv, data/unemployment.csv, data/inflation.csv (raw WDI exports)
-Writes: data/interim/<dataset>_long.csv   one row per country-year for one indicator
-        results/quality/cleaning_log.csv  every operation with row counts and the issue it addresses
-
-Usage: python scripts/clean_data.py
+Output: data/interim/<dataset>_long.csv and results/quality/cleaning_log.csv
 """
 import pandas as pd
 
-from common import COUNTRIES, DATASETS, ID_COLS, INTERIM, QUALITY, YEAR_COLS, YEARS, read_raw, rel
+from common import COUNTRIES, DATASETS, INTERIM, RESULTS, YEARS, read_raw, save
 
 log = []
 
-
-def record(dataset, step, operation, issue, before, after, detail=""):
-    log.append(dict(dataset=dataset, step=step, operation=operation, issue_addressed=issue,
-                    rows_before=before, rows_after=after, detail=detail))
-
-
-def clean(name: str, d: dict) -> pd.DataFrame:
-    # 1. The file starts with four non-tabular metadata lines; read_raw skips them and drops the
-    #    empty trailing column created by the trailing comma on every line.
+for name, (code, col) in DATASETS.items():
     df = read_raw(name)
-    record(name, 1, "skip 4 metadata lines; drop empty trailing column",
-           "syntactic: export header is not part of the table", len(df), len(df),
-           f"{df.shape[1]} columns remain")
+    log.append([name, "skip 4 header lines, drop empty last column", len(df), ""])
 
-    # 2. Keep only the five economies in the research design (the file covers 266 aggregates and countries).
-    before = len(df)
-    df = df[df["Country Code"].astype(str).str.strip().str.upper().isin(COUNTRIES)].copy()
-    record(name, 2, "filter to USA, CAN, GBR, DEU, JPN", "scope: file mixes countries with regional aggregates",
-           before, len(df), "ISO codes used, not names")
-
-    # 3. Keep the 2000-2025 window and the identifier columns.
-    df = df[ID_COLS + YEAR_COLS].copy()
-    record(name, 3, "keep 2000-2025 year columns", "scope: 1960-1999 are outside the study period",
-           len(df), len(df), f"{len(YEAR_COLS)} year columns")
-
-    # 4. Standardise key fields and force numeric types.
     df["Country Code"] = df["Country Code"].astype(str).str.strip().str.upper()
-    na_before = int(df[YEAR_COLS].isna().sum().sum())
-    for y in YEAR_COLS:
-        df[y] = pd.to_numeric(df[y], errors="coerce")
-    coerced = int(df[YEAR_COLS].isna().sum().sum()) - na_before
-    record(name, 4, "strip/upper-case Country Code; coerce year values to numeric",
-           "syntactic: guarantee a clean join key and numeric dtype", len(df), len(df),
-           f"{coerced} values turned into NaN by coercion")
+    df = df[df["Country Code"].isin(COUNTRIES)]
+    log.append([name, "keep the five study countries", len(df), ""])
 
-    # 5. Duplicate check on the future join key.
-    dup = int(df.duplicated("Country Code").sum())
-    df = df.drop_duplicates("Country Code")
-    record(name, 5, "drop duplicate country rows", "consistency: one row per country is required for a one-to-one join",
-           len(df) + dup, len(df), f"{dup} duplicates found")
+    dups = int(df.duplicated("Country Code").sum())
+    df = df[["Country Name", "Country Code"] + YEARS].drop_duplicates("Country Code")
+    log.append([name, "keep 2000-2025, drop duplicate countries", len(df), f"{dups} duplicates"])
 
-    # 6. Reshape wide -> long so (Country Code, Year) is the key.
-    long = df.melt(id_vars=ID_COLS, value_vars=YEAR_COLS, var_name="Year", value_name=d["value"])
+    blanks = int(df[YEARS].isna().sum().sum())
+    df[YEARS] = df[YEARS].apply(pd.to_numeric, errors="coerce")
+    coerced = int(df[YEARS].isna().sum().sum()) - blanks
+    log.append([name, "convert values to numbers", len(df), f"{coerced} values failed to convert"])
+
+    long = df.melt(id_vars=["Country Name", "Country Code"], var_name="Year", value_name=col)
     long["Year"] = long["Year"].astype(int)
-    long = long.sort_values(["Country Code", "Year"]).reset_index(drop=True)
-    record(name, 6, "reshape wide to long (melt)", "structure: years as columns cannot be joined on year",
-           len(df), len(long), f"{len(COUNTRIES)} countries x {len(YEARS)} years")
+    long = long.sort_values(["Country Code", "Year"])
+    log.append([name, "reshape wide to long", len(long), "5 countries x 26 years"])
 
-    # 7. Missing values: documented, not imputed.
-    miss = long[long[d["value"]].isna()]
-    where = ", ".join(f"{c} {y}" for c, y in zip(miss["Country Code"], miss["Year"])) or "none"
-    record(name, 7, "keep missing values as NaN (no imputation)",
-           "completeness: unpublished observations must not be invented", len(long), len(long),
-           f"{len(miss)} missing: {where}")
-    return long
+    missing = long[long[col].isna()]
+    where = ", ".join(f"{c} {y}" for c, y in zip(missing["Country Code"], missing["Year"]))
+    log.append([name, "keep missing values blank, no imputation", len(long), where or "none missing"])
 
+    save(long, INTERIM / f"{name}_long.csv")
 
-def main():
-    INTERIM.mkdir(parents=True, exist_ok=True)
-    QUALITY.mkdir(parents=True, exist_ok=True)
-    for name, d in DATASETS.items():
-        out = INTERIM / f"{name}_long.csv"
-        clean(name, d).to_csv(out, index=False)
-        print(f"wrote {rel(out)}")
-    path = QUALITY / "cleaning_log.csv"
-    pd.DataFrame(log).to_csv(path, index=False)
-    print(f"wrote {rel(path)}  ({len(log)} operations)")
-
-
-if __name__ == "__main__":
-    main()
+save(pd.DataFrame(log, columns=["dataset", "operation", "rows_after", "note"]),
+     RESULTS / "quality" / "cleaning_log.csv")

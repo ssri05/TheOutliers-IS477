@@ -1,56 +1,26 @@
 {
-  "linkage_key": [
-    "Country_Code (ISO 3166-1 alpha-3)",
+  "key": [
+    "Country Code",
     "Year"
   ],
-  "join_type": "outer, validated one-to-one",
   "inputs": {
-    "gdp": {
-      "file": "data/interim/gdp_long.csv",
-      "rows": 130,
-      "contributes": "GDP_Growth"
-    },
-    "unemployment": {
-      "file": "data/interim/unemployment_long.csv",
-      "rows": 130,
-      "contributes": "Unemployment"
-    },
-    "inflation": {
-      "file": "data/interim/inflation_long.csv",
-      "rows": 130,
-      "contributes": "Inflation"
-    }
+    "gdp": 130,
+    "unemployment": 130,
+    "inflation": 130
   },
-  "steps": [
+  "joins": [
     {
-      "step": "start from gdp",
-      "rows": 130
-    },
-    {
-      "step": "outer join unemployment on ['Country Code', 'Year']",
-      "rows_after": 130,
-      "matched_keys": 130,
+      "table": "unemployment",
+      "both": 130,
       "left_only": 0,
       "right_only": 0
     },
     {
-      "step": "outer join inflation on ['Country Code', 'Year']",
-      "rows_after": 130,
-      "matched_keys": 130,
+      "table": "inflation",
+      "both": 130,
       "left_only": 0,
       "right_only": 0
     }
   ],
-  "output": {
-    "file": "data/cleaned_data.csv",
-    "rows": 130,
-    "columns": [
-      "Country",
-      "Country_Code",
-      "Year",
-      "GDP_Growth",
-      "Unemployment",
-      "Inflation"
-    ]
-  }
+  "output_rows": 130
 }

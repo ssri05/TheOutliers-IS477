@@ -1,22 +1,19 @@
-dataset,step,operation,issue_addressed,rows_before,rows_after,detail
-gdp,1,skip 4 metadata lines; drop empty trailing column,syntactic: export header is not part of the table,266,266,70 columns remain
-gdp,2,"filter to USA, CAN, GBR, DEU, JPN",scope: file mixes countries with regional aggregates,266,5,"ISO codes used, not names"
-gdp,3,keep 2000-2025 year columns,scope: 1960-1999 are outside the study period,5,5,26 year columns
-gdp,4,strip/upper-case Country Code; coerce year values to numeric,syntactic: guarantee a clean join key and numeric dtype,5,5,0 values turned into NaN by coercion
-gdp,5,drop duplicate country rows,consistency: one row per country is required for a one-to-one join,5,5,0 duplicates found
-gdp,6,reshape wide to long (melt),structure: years as columns cannot be joined on year,5,130,5 countries x 26 years
-gdp,7,keep missing values as NaN (no imputation),completeness: unpublished observations must not be invented,130,130,0 missing: none
-unemployment,1,skip 4 metadata lines; drop empty trailing column,syntactic: export header is not part of the table,266,266,70 columns remain
-unemployment,2,"filter to USA, CAN, GBR, DEU, JPN",scope: file mixes countries with regional aggregates,266,5,"ISO codes used, not names"
-unemployment,3,keep 2000-2025 year columns,scope: 1960-1999 are outside the study period,5,5,26 year columns
-unemployment,4,strip/upper-case Country Code; coerce year values to numeric,syntactic: guarantee a clean join key and numeric dtype,5,5,0 values turned into NaN by coercion
-unemployment,5,drop duplicate country rows,consistency: one row per country is required for a one-to-one join,5,5,0 duplicates found
-unemployment,6,reshape wide to long (melt),structure: years as columns cannot be joined on year,5,130,5 countries x 26 years
-unemployment,7,keep missing values as NaN (no imputation),completeness: unpublished observations must not be invented,130,130,0 missing: none
-inflation,1,skip 4 metadata lines; drop empty trailing column,syntactic: export header is not part of the table,266,266,70 columns remain
-inflation,2,"filter to USA, CAN, GBR, DEU, JPN",scope: file mixes countries with regional aggregates,266,5,"ISO codes used, not names"
-inflation,3,keep 2000-2025 year columns,scope: 1960-1999 are outside the study period,5,5,26 year columns
-inflation,4,strip/upper-case Country Code; coerce year values to numeric,syntactic: guarantee a clean join key and numeric dtype,5,5,0 values turned into NaN by coercion
-inflation,5,drop duplicate country rows,consistency: one row per country is required for a one-to-one join,5,5,0 duplicates found
-inflation,6,reshape wide to long (melt),structure: years as columns cannot be joined on year,5,130,5 countries x 26 years
-inflation,7,keep missing values as NaN (no imputation),completeness: unpublished observations must not be invented,130,130,1 missing: USA 2025
+dataset,operation,rows_after,note
+gdp,"skip 4 header lines, drop empty last column",266,
+gdp,keep the five study countries,5,
+gdp,"keep 2000-2025, drop duplicate countries",5,0 duplicates
+gdp,convert values to numbers,5,0 values failed to convert
+gdp,reshape wide to long,130,5 countries x 26 years
+gdp,"keep missing values blank, no imputation",130,none missing
+unemployment,"skip 4 header lines, drop empty last column",266,
+unemployment,keep the five study countries,5,
+unemployment,"keep 2000-2025, drop duplicate countries",5,0 duplicates
+unemployment,convert values to numbers,5,0 values failed to convert
+unemployment,reshape wide to long,130,5 countries x 26 years
+unemployment,"keep missing values blank, no imputation",130,none missing
+inflation,"skip 4 header lines, drop empty last column",266,
+inflation,keep the five study countries,5,
+inflation,"keep 2000-2025, drop duplicate countries",5,0 duplicates
+inflation,convert values to numbers,5,0 values failed to convert
+inflation,reshape wide to long,130,5 countries x 26 years
+inflation,"keep missing values blank, no imputation",130,USA 2025

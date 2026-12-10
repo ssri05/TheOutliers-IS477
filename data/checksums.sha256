@@ -1,4 +1,3 @@
-# SHA-256 of the raw WDI exports committed in data/ (sha256sum format)
 ad94dfc94b9ae536e95756b7b4ac4690e7f2c26e95485cb8ddab7542c35632d8  data/gdp.csv
 72b0d7e18cdc144a336db696631079e825ad0fd648ad9274689a50c89b092d7b  data/unemployment.csv
 1afbe8fdd62aa9fa1c9677fb87c5fd35b74d1b9d0e9d48495dce1b3a20af751f  data/inflation.csv
