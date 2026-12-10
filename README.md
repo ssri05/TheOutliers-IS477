@@ -99,7 +99,31 @@ The only missing indicator value in the cleaned study data was U.S. consumer pri
 
 ![Indicator trends](figures/fig1_trends.png)
 
+The figure above shows the annual GDP growth, unemployment, and inflation for the five countries we have chosen to analyze, from 2000-2025. The shadings mark the 2008-2009 financial crisis and 2020 COVID-19. 
+
+For GDP growth, there are two shocks that account for most of the variation. Average GDP growth was highest in the U.S. (2.22%) and Canada (2.11%) and lowest in Germany (1.08%) and Japan (0.78%). The U.S. was the steadiest (standard deviation 1.73) and the U.K. the most volatile (3.23). Each country's worst year was 2009 (U.S., Germany, Japan) or 2020 (Canada, U.K.), reaching -10.05% in the U.K. in 2020, and each best year followed within one to two years (8.54% in the U.K. in 2021). After COVID-19, the U.S. and Canada averaged about 2.6% growth in 2022-2025, while Germany averaged 0.17%. 
+
+We noted that unemployment levels differ more by country than growth does. Canada averaged highest (6.96%) and Japan lowest (3.78%), and Japan had the lowest average in every period we examined. Germany was the most variable (standard deviation 2.65), since its rate fell from 11.19% in 2005 to 3.07% in 2023, and its period average dropped from 9.36% in 2000-2007 to 3.33% in 2022-2025. Unemployment in 2022-2025 averaged lower than in any earlier period in all five countries. 
+
+When the crises occurred, we found that the GDP declines did not predict unemployment increases. In both the financial crisis and COVID-19, the U.S. had the mildest GDP decline (-2.58% in 2009, -2.08% in 2020) but the largest rise in unemployment (+5.01 points to 9.63% in 2010, and +4.39 points to 8.06% in 2020). Germany's unemployment never exceeded its 2007 level after the financial crisis and rose only 0.72 points in 2020 despite a -4.13% GDP decline. In every country, GDP growth turned positive the year after the trough. 
+
+Inflation was similar until 2021 (except for Japan), then there was a surge in 2022. Average inflation was highest in the U.S. (2.58%) and U.K. (2.52%) and lowest in Japan (0.52%), where no period before 2022 averaged above 0.60%. In 2022 the U.S., U.K., Germany, and Canada all peaked between 6.80% and 8.00%, and Japan peaked a year later at 3.27%. At the peak, each country was 2.75 to 6.45 points above its 2015-2019 average, and none had returned to that average by its last year of data. The 2022-2025 period had the highest average inflation in all five countries, from 2.92% in Japan to 5.47% in the U.K. 
+
+Event windows and periods are our own choices and differ in length, and annual data hide changes within a year. 
+
 ## Future work
+
+One lesson from this project is that we should have agreed on our definitions earlier. Each of us chose periods and event windows while working on different pieces, so they ended up slightly different. The period table uses five periods, the period figure compares 2000-2019 with 2022-2025, and the trend figure shades only 2020 for COVID-19 even though the analysis uses 2020-2021. One way to avoid this would be to place these choices in scripts/common.py from the start. 
+
+We also learned that averages alone can be misleading. The U.K.'s average GDP growth is 1.67%, but its median is 2.17% because 2020 was so low (-10.05%). Looking at medians, individual years, and period averages told us more than the overall means did. Since the data we are analyzing is annual, we can say which year something happened but not when within the year, so our recovery years are only approximate. 
+
+If we had more time, the first thing we would do is move the notebook analysis into the workflow. The event, change-over-time, and period tables were made in the notebook, so they are not regenerated when someone runs Snakemake. By placing them in a script, we would make every number in our findings reproducible. 
+
+We would also check how much our results depend on our own choices. We used an unweighted average of the four peers and picked the event windows ourselves. Trying a weighted average, other peer countries, and different windows would show whether the conclusions hold. 
+
+Our regressions only include country effects. Adding year effects would show how much of the link between GDP growth and unemployment comes from shared shocks like 2009 and 2020, when all five countries were hit at the same time. However, we are only analyzing five countries, so we would also want more of them before trusting the estimates as much. The raw files go back to 1960 and cover many more countries, so we could add more peers and more recessions. We could also add indicators such as wages, labor force participation, and interest rates to help explain why unemployment reacted so differently to similar drops in GDP. 
+
+Lastly, the unemployment series is a modeled estimate, and countries calculate inflation differently, so we would compare these series with national sources. We would also rerun everything once the 2025 U.S. inflation value and 2026 data are published. 
 
 ## Challenges
 
