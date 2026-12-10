@@ -38,7 +38,7 @@ Relevance: GDP growth allows us to compare economic performance across the five 
 
 Ethical Consideration: The data is publicly available under the CC BY 4.0 license, which requires proper attribution. Since they contain aggregated national stats instead of personal info, there are no major privacy concerns.
 
-Location:
+Location: data Folder - gdp.csv
 
 Source: https://data.worldbank.org/indicator/NY.GDP.MKTP.KD.ZG 
 
@@ -52,7 +52,7 @@ Relevance: Unemployment allows us to compare labor market conditions across the 
 
 Ethical Consideration: The data is publicly available under the CC BY 4.0 license, and doesn't contain any identifiable info. Since the figures are modeled estimates, they might differ from directly reported national unemployment statistics.
 
-Location:
+Location: data Folder - unemployment.csv
 
 Source: https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS
 
@@ -66,7 +66,7 @@ Relevance: Inflation allows us to compare changes in consumer prices across the 
 
 Ethical Consideration: The data is publicly available under the CC BY 4.0 license and contains no personally identifiable info. However, differences in how countries calculate their consumer price indexes might affect the outcomes.
 
-Location:
+Location: data Folder - inflation.csv
 
 Source: https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG
 
